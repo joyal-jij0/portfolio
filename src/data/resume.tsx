@@ -398,7 +398,7 @@ export const DATA = {
       video: "",
     },
     {
-      title: "Kearney Data Chat",
+      title: "Data Chat",
       href: "https://github.com/joyal-jij0/kearney",
       dates: "October 2025",
       active: true,
