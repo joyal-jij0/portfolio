@@ -4,10 +4,11 @@ import Link from "next/link";
 
 interface Props {
   title: string;
-  description: string;
+  description: string | readonly string[];
   dates: string;
   location: string;
   image?: string;
+  win?: string;
   links?: readonly {
     icon: React.ReactNode;
     title: string;
@@ -21,6 +22,7 @@ export function HackathonCard({
   dates,
   location,
   image,
+  win,
   links,
 }: Props) {
   return (
@@ -39,16 +41,35 @@ export function HackathonCard({
         {location && (
           <p className="text-sm text-muted-foreground">{location}</p>
         )}
-        {description && (
-          <span className="prose dark:prose-invert text-sm text-muted-foreground">
-            {description}
-          </span>
+        {win && (
+          <div className="pt-0.5">
+            <Badge variant="secondary" className="text-[11px] font-medium">
+              {win}
+            </Badge>
+          </div>
         )}
+        {description &&
+          (Array.isArray(description) ? (
+            <ul className="mt-1 list-disc space-y-1 pl-4 text-sm text-muted-foreground">
+              {description.map((item, idx) => (
+                <li key={idx}>{item}</li>
+              ))}
+            </ul>
+          ) : (
+            <span className="prose dark:prose-invert text-sm text-muted-foreground">
+              {description}
+            </span>
+          ))}
       </div>
       {links && links.length > 0 && (
         <div className="mt-2 flex flex-row flex-wrap items-start gap-2">
           {links?.map((link, idx) => (
-            <Link href={link.href} key={idx}>
+            <Link
+              href={link.href}
+              key={idx}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Badge key={idx} title={link.title} className="flex gap-2">
                 {link.icon}
                 {link.title}

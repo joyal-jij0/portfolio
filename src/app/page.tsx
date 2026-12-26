@@ -6,6 +6,7 @@ import { ResumeCard } from "@/components/resume-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { DATA } from "@/data/resume";
+import { DownloadIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import Markdown from "react-markdown";
@@ -17,7 +18,7 @@ export default function Page() {
     <main className="flex flex-col min-h-dvh space-y-10">
       <section id="hero">
         <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 flex justify-between">
+          <div className="gap-2 flex items-center justify-between">
             <div className="flex-col flex flex-1 space-y-1.5">
               <BlurFadeText
                 delay={BLUR_FADE_DELAY}
@@ -32,10 +33,20 @@ export default function Page() {
               />
             </div>
             <BlurFade delay={BLUR_FADE_DELAY}>
-              <Avatar className="size-28 border">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
+              <div className="flex shrink-0 flex-col items-center gap-2.5">
+                <Avatar className="size-28 border">
+                  <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
+                  <AvatarFallback>{DATA.initials}</AvatarFallback>
+                </Avatar>
+                <a
+                  href={DATA.resumeUrl}
+                  download="Joyal_Jijo_CV.pdf"
+                  className="inline-flex items-center gap-1.5 rounded-md border bg-background px-2.5 py-1 text-xs font-medium text-foreground shadow-xs transition-colors hover:bg-muted"
+                >
+                  <DownloadIcon className="size-3.5" />
+                  Resume
+                </a>
+              </div>
             </BlurFade>
           </div>
         </div>
@@ -157,26 +168,43 @@ export default function Page() {
       <section id="countries">
         <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 13}>
-            <h2 className="text-xl font-bold">Countries I&apos;ve Visited</h2>
+            <h2 className="text-xl font-bold">Places I&apos;ve Been</h2>
           </BlurFade>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {DATA.countries.map((country, id) => (
-              <BlurFade
-                key={country.name}
-                delay={BLUR_FADE_DELAY * 14 + id * 0.05}
-              >
-                <div className="flex items-center gap-3 rounded-lg border px-3 py-2">
-                  <Image
-                    src={country.flag}
-                    alt={`${country.name} flag`}
-                    width={40}
-                    height={30}
-                    className="h-7 w-10 rounded-sm border object-cover"
-                  />
-                  <span className="text-sm font-medium">{country.name}</span>
-                </div>
-              </BlurFade>
-            ))}
+          <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
+            {[...DATA.countries]
+              .sort((a, b) => Number("current" in b && b.current) - Number("current" in a && a.current))
+              .map((country, id) => {
+                const isCurrent = "current" in country && Boolean(country.current);
+                return (
+                  <BlurFade
+                    key={country.name}
+                    delay={BLUR_FADE_DELAY * 14 + id * 0.05}
+                  >
+                    <div
+                      className={`relative flex items-center gap-3 rounded-lg border px-3 py-2 ${
+                        isCurrent
+                          ? "border-blue-500/70 bg-blue-500/5"
+                          : ""
+                      }`}
+                    >
+                      {isCurrent && (
+                        <span className="absolute -top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-blue-500/60 bg-background px-1.5 py-0.5 text-[10px] font-medium leading-none text-blue-600 dark:text-blue-400">
+                          <span className="size-1.5 rounded-full bg-blue-500" />
+                          Current
+                        </span>
+                      )}
+                      <Image
+                        src={country.flag}
+                        alt={`${country.name} flag`}
+                        width={40}
+                        height={30}
+                        className="h-7 w-10 rounded-sm border object-cover"
+                      />
+                      <span className="text-sm font-medium">{country.name}</span>
+                    </div>
+                  </BlurFade>
+                );
+              })}
           </div>
         </div>
       </section>
@@ -215,6 +243,7 @@ export default function Page() {
                     location={project.location}
                     dates={project.dates}
                     image={project.image}
+                    win={"win" in project ? project.win : undefined}
                     links={project.links}
                   />
                 </BlurFade>
@@ -278,6 +307,8 @@ export default function Page() {
                 Want to chat? Just shoot me a dm{" "}
                 <Link
                   href={DATA.contact.social.X.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-blue-500 hover:underline"
                 >
                   with a direct question on twitter

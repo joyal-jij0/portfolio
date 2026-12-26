@@ -17,7 +17,7 @@ interface ResumeCardProps {
   href?: string;
   badges?: readonly string[];
   period: string;
-  description?: string;
+  description?: string | readonly string[];
 }
 export const ResumeCard = ({
   logoUrl,
@@ -40,14 +40,23 @@ export const ResumeCard = ({
 
   const handleLogoClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if(href) {
-      window.location.href = href
+    if (href) {
+      e.preventDefault();
+      if (href.startsWith("http")) {
+        window.open(href, "_blank", "noopener,noreferrer");
+      } else {
+        window.location.href = href;
+      }
     }
-  }
+  };
+
+  const isExternal = href?.startsWith("http");
 
   return (
     <Link
       href={href || "#"}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
       className="block cursor-pointer"
       onClick={handleCardClick}
     >
@@ -105,9 +114,17 @@ export const ResumeCard = ({
                 duration: 0.7,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="mt-2 text-xs sm:text-sm"
+              className="mt-2 overflow-hidden text-xs sm:text-sm"
             >
-              {description}
+              {Array.isArray(description) ? (
+                <ul className="list-disc space-y-1 pl-4 text-muted-foreground">
+                  {description.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                description
+              )}
             </motion.div>
           )}
         </div>
