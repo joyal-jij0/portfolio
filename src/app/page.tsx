@@ -6,6 +6,7 @@ import { ResumeCard } from "@/components/resume-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { DATA } from "@/data/resume";
+import Image from "next/image";
 import Link from "next/link";
 import Markdown from "react-markdown";
 
@@ -103,10 +104,77 @@ export default function Page() {
           <BlurFade delay={BLUR_FADE_DELAY * 9}>
             <h2 className="text-xl font-bold">Skills</h2>
           </BlurFade>
+          <div className="flex flex-col gap-y-3">
+            {DATA.skills.map((group, groupIdx) => (
+              <BlurFade
+                key={group.category}
+                delay={BLUR_FADE_DELAY * 10 + groupIdx * 0.05}
+              >
+                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-[135px_1fr] sm:items-start sm:gap-3">
+                  <h3 className="text-xs font-medium text-muted-foreground sm:pt-1">
+                    {group.category}
+                  </h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {group.items.map((skill) => (
+                      <Badge key={skill}>{skill}</Badge>
+                    ))}
+                  </div>
+                </div>
+              </BlurFade>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="languages">
+        <div className="flex min-h-0 flex-col gap-y-3">
+          <BlurFade delay={BLUR_FADE_DELAY * 11}>
+            <h2 className="text-xl font-bold">Languages</h2>
+          </BlurFade>
           <div className="flex flex-wrap gap-1">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                <Badge key={skill}>{skill}</Badge>
+            {DATA.languages.map((language, id) => (
+              <BlurFade
+                key={language.name}
+                delay={BLUR_FADE_DELAY * 12 + id * 0.05}
+              >
+                <Badge variant="secondary" className="gap-1.5">
+                  <span>{language.name}</span>
+                  {language.nativeName !== language.name && (
+                    <span className="text-muted-foreground">
+                      {language.nativeName}
+                    </span>
+                  )}
+                  {"status" in language && language.status ? (
+                    <span className="text-muted-foreground">
+                      · {language.status}
+                    </span>
+                  ) : null}
+                </Badge>
+              </BlurFade>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="countries">
+        <div className="flex min-h-0 flex-col gap-y-3">
+          <BlurFade delay={BLUR_FADE_DELAY * 13}>
+            <h2 className="text-xl font-bold">Countries I&apos;ve Visited</h2>
+          </BlurFade>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {DATA.countries.map((country, id) => (
+              <BlurFade
+                key={country.name}
+                delay={BLUR_FADE_DELAY * 14 + id * 0.05}
+              >
+                <div className="flex items-center gap-3 rounded-lg border px-3 py-2">
+                  <Image
+                    src={country.flag}
+                    alt={`${country.name} flag`}
+                    width={40}
+                    height={30}
+                    className="h-7 w-10 rounded-sm border object-cover"
+                  />
+                  <span className="text-sm font-medium">{country.name}</span>
+                </div>
               </BlurFade>
             ))}
           </div>
@@ -114,7 +182,7 @@ export default function Page() {
       </section>
       <section id="hackathons">
         <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 11}>
+          <BlurFade delay={BLUR_FADE_DELAY * 15}>
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
                 <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
@@ -134,12 +202,12 @@ export default function Page() {
               </div>
             </div>
           </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 12}>
+          <BlurFade delay={BLUR_FADE_DELAY * 16}>
             <ul className="mb-4 ml-4 divide-y divide-dashed border-l">
               {DATA.hackathons.map((project, id) => (
                 <BlurFade
                   key={project.title + project.dates}
-                  delay={BLUR_FADE_DELAY * 13 + id * 0.05}
+                  delay={BLUR_FADE_DELAY * 17 + id * 0.05}
                 >
                   <HackathonCard
                     title={project.title}
@@ -158,7 +226,7 @@ export default function Page() {
 
       <section id="projects">
         <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 14}>
+          <BlurFade delay={BLUR_FADE_DELAY * 18}>
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
                 <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
@@ -168,9 +236,8 @@ export default function Page() {
                   Check out my latest work
                 </h2>
                 <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  I&apos;ve worked on a variety of projects, from simple Mobile
-                  & Web applications to Complex ML & DL Pipelines. Few of my
-                  favorites:
+                  A selection of recent work across AI systems, computer vision,
+                  and full-stack products. A few favorites:
                 </p>
               </div>
             </div>
@@ -179,7 +246,7 @@ export default function Page() {
             {DATA.projects.map((project, id) => (
               <BlurFade
                 key={project.title}
-                delay={BLUR_FADE_DELAY * 15 + id * 0.05}
+                delay={BLUR_FADE_DELAY * 19 + id * 0.05}
               >
                 <ProjectCard
                   href={project.href}
@@ -199,7 +266,7 @@ export default function Page() {
       </section>
       <section id="contact">
         <div className="grid items-center justify-center gap-4 px-4 text-center md:px-6 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 16}>
+          <BlurFade delay={BLUR_FADE_DELAY * 20}>
             <div className="space-y-3">
               <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
                 Contact

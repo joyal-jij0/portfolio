@@ -48,7 +48,8 @@ export function ProjectCard({
     >
       <Link
         href={href || "#"}
-        className={cn("block cursor-pointer", className)}
+        target={href?.startsWith("http") ? "_blank" : undefined}
+        className={cn("group block cursor-pointer", className)}
       >
         {video && (
           <video
@@ -64,11 +65,15 @@ export function ProjectCard({
           />
         )}
         {image && (
-          <Image
-            src={image}
-            alt={title}
-            className="h-40 w-full overflow-hidden object-cover object-top"
-          />
+          <div className="relative aspect-video w-full overflow-hidden border-b bg-muted">
+            <Image
+              src={image}
+              alt={title}
+              fill
+              className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+              sizes="(max-width: 640px) 100vw, 50vw"
+            />
+          </div>
         )}
       </Link>
       <CardHeader className="px-2">

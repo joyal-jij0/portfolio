@@ -17,9 +17,8 @@ export default function Page() {
                   Check out my latest work
                 </h2>
                 <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  I&apos;ve worked on a variety of projects, from simple
-                  websites to complex Mobile & Web applications. Few of my
-                  favorites:
+                  A selection of recent work across AI systems, computer vision,
+                  and full-stack products. A few favorites:
                 </p>
               </div>
             </div>
